@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Studio Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">⌗</span><span>qr<span class="brand-light">studio</span><small>PRO WORKSPACE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="generator"><span>▦</span> QR Generator</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Recent history</button>
+      <div class="side-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Make it yours</b><p>Customize colors, add a logo and export your QR.</p></div>
+        <div class="version">QR Studio Pro <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">CREATE · CUSTOMIZE · SHARE</div><h1>QR Code Generator</h1><p class="subtitle">Create beautiful, ready-to-use QR codes in seconds.</p></div><div class="top-pill"><i></i> Local workspace</div></header>
+
+      <section id="generatorView" class="view">
+        <div class="workspace-grid">
+          <section class="panel editor-panel">
+            <div class="panel-heading"><div><span class="step">01</span><h2>QR content</h2></div><span class="tiny-note">Choose what to encode</span></div>
+            <div class="type-tabs" role="tablist">
+              <button class="type-tab selected" data-kind="text">Text / URL</button>
+              <button class="type-tab" data-kind="wifi">Wi-Fi</button>
+              <button class="type-tab" data-kind="email">Email</button>
+              <button class="type-tab" data-kind="phone">Phone</button>
+              <button class="type-tab" data-kind="contact">Contact</button>
+            </div>
+            <form id="qrForm">
+              <input type="hidden" name="kind" id="kind" value="text">
+              <div id="fields-text" class="kind-fields">
+                <label for="content">Your text or website URL</label>
+                <textarea id="content" name="content" rows="4" placeholder="https://yourwebsite.com or type any message..."></textarea>
+                <div class="field-hint">Tip: website addresses without https:// are automatically formatted.</div>
+              </div>
+              <div id="fields-wifi" class="kind-fields hidden">
+                <label for="ssid">Network name (SSID)</label><input id="ssid" name="ssid" placeholder="My Wi-Fi">
+                <label for="wifi_password">Wi-Fi password</label><input id="wifi_password" name="wifi_password" type="text" placeholder="Enter network password">
+                <label for="security">Security type</label><select id="security" name="security"><option>WPA</option><option>WEP</option><option value="nopass">No password</option></select>
+                <label class="checkline"><input type="checkbox" name="hidden" value="1"> Hidden network</label>
+              </div>
+              <div id="fields-email" class="kind-fields hidden">
+                <label>Email address</label><input name="email" type="email" placeholder="hello@example.com">
+                <label>Subject</label><input name="subject" placeholder="Hello">
+                <label>Message</label><textarea name="body" rows="3" placeholder="Write a message..."></textarea>
+              </div>
+              <div id="fields-phone" class="kind-fields hidden">
+                <label>Phone number</label><input name="phone" type="tel" placeholder="+91 98765 43210">
+              </div>
+              <div id="fields-contact" class="kind-fields hidden">
+                <label>Full name</label><input name="contact_name" placeholder="Your name">
+                <label>Phone number</label><input name="contact_phone" type="tel" placeholder="+91 98765 43210">
+                <label>Email</label><input name="contact_email" type="email" placeholder="hello@example.com">
+                <label>Organization (optional)</label><input name="organization" placeholder="Company / College">
+              </div>
+
+              <div class="section-rule"></div>
+              <div class="panel-heading compact"><div><span class="step">02</span><h2>Design your QR</h2></div><span class="tiny-note">Personalize it</span></div>
+              <div class="color-row">
+                <div><label for="foreground">QR color</label><div class="color-control"><input type="color" id="foreground" name="foreground" value="#172554"><span id="fgHex">#172554</span></div></div>
+                <div><label for="background">Background</label><div class="color-control"><input type="color" id="background" name="background" value="#ffffff"><span id="bgHex">#FFFFFF</span></div></div>
+              </div>
+              <div class="range-row"><label for="size">Output size <b id="sizeValue">10</b></label><input type="range" id="size" name="size" min="4" max="20" value="10"></div>
+              <div class="upload-row"><div><label for="logo">Center logo <span class="optional">OPTIONAL</span></label><p>PNG, JPG or WEBP · max 5 MB</p></div><label class="upload-button" for="logo">＋ Upload logo</label><input class="file-input" id="logo" name="logo" type="file" accept=".png,.jpg,.jpeg,.webp"></div>
+              <div id="logoName" class="file-name"></div>
+              <button class="generate-button" type="submit"><span>✦</span> Generate QR code <b>→</b></button>
+              <p class="privacy-note">Your QR content is processed locally by this app server and is not saved to a database.</p>
+            </form>
+          </section>
+
+          <section class="panel preview-panel">
+            <div class="panel-heading"><div><span class="step">03</span><h2>Live preview</h2></div><span class="preview-status"><i></i> READY</span></div>
+            <div class="preview-stage" id="previewStage">
+              <div class="empty-preview" id="emptyPreview"><div class="empty-qr">▦</div><b>Your QR will appear here</b><p>Enter content and click generate to see your design.</p></div>
+              <img id="qrImage" class="qr-image hidden" alt="Generated QR code">
+            </div>
+            <div id="resultMeta" class="result-meta hidden"><span>✓ QR code generated</span><small id="payloadSummary"></small></div>
+            <div class="download-actions">
+              <button id="downloadPng" class="download-primary" disabled>↓ Download PNG</button>
+              <button id="downloadSvg" class="download-secondary" disabled>↓ SVG</button>
+            </div>
+            <div class="preview-foot"><span>HIGH ERROR CORRECTION</span><span>PNG · SVG EXPORT</span></div>
+            <div class="quick-tip"><span>✦</span><div><b>Quick tip</b><p>Test your QR code with a phone camera before printing it. Keep good contrast for reliable scanning.</p></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="historyView" class="view hidden">
+        <div class="panel history-panel"><div class="panel-heading"><div><span class="step">↻</span><h2>Recent history</h2></div><button id="clearHistory" class="text-button">Clear history</button></div><div id="historyList" class="history-list"></div></div>
+      </section>
+      <footer>Made with Python + Flask <span>·</span> QR Studio Pro</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
